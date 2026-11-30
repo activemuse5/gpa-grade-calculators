@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>GPA &amp; Grade Calculators — Free Semester, Cumulative &amp; Final Grade Tools</title>
+    <meta name="description" content="Free GPA &amp; grade calculators: semester GPA, cumulative GPA, final grade needed, weighted grade, test score % and target GPA planner. No sign-up." />
+    <link rel="canonical" href="https://activemuse5.github.io/gpa-grade-calculators/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GPA &amp; Grade Calculators — Free Semester, Cumulative &amp; Final Grade Tools" />
+    <meta property="og:description" content="Free GPA &amp; grade calculators: semester GPA, cumulative GPA, final grade needed, weighted grade, test score % and target GPA planner. No sign-up." />
+    <meta property="og:url" content="https://activemuse5.github.io/gpa-grade-calculators/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="GPA &amp; Grade Calculators — Free Semester, Cumulative &amp; Final Grade Tools" />
+    <meta name="twitter:description" content="Free GPA &amp; grade calculators: semester GPA, cumulative GPA, final grade needed, weighted grade, test score % and target GPA planner. No sign-up." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "GPA & Grade Calculators",
+      "url": "https://activemuse5.github.io/gpa-grade-calculators/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free GPA & grade calculators: semester GPA, cumulative GPA, final grade needed, weighted grade, test score % and target GPA planner. No sign-up."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is GPA calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply the grade points for each course by its credit hours, add up all the quality points, and divide by your total credits. For example, an A (4.0) in a 3-credit course earns 12 quality points; a B (3.0) in a 4-credit course earns 12. Add every course's quality points, divide by total credits, and you have your semester GPA." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between semester GPA and cumulative GPA?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your semester GPA covers one term only. Your cumulative GPA covers every graded credit you have earned, weighted by credits — it is never a plain average of your term GPAs. A 3-credit course counts three times as much as a 1-credit course, in both cases." }
+        },
+        {
+          "@type": "Question",
+          "name": "What grade do I need on my final exam?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the final grade calculator: enter your current grade, the grade you want, and the final's weight. It uses Required = (Goal − Current × (1 − Final Weight)) ÷ Final Weight. If the answer is over 100%, the goal cannot be reached even with a perfect final — the calculator shows the highest grade you can still reach." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my category weights don't add up to 100%?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The weighted grade calculator warns you and still shows a result by scaling your weights to 100%. But check your syllabus first — a missing or mistyped weight is the usual cause, and a wrong weight total means a wrong grade." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an A+ worth 4.0 or 4.3?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the school. This site uses the standard 4.0 scale, where A+ and A are both 4.0. Some schools use 4.3 for an A+, and others use different scales entirely. Your registrar's scale is the one that counts — your official GPA is the one on your transcript." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a weighted GPA, and do Honors or AP classes change it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A weighted GPA adds a bonus for harder classes — often +0.5 for Honors and +1.0 for AP or IB — so an A in AP could count as 5.0 instead of 4.0. Schools set their own bonuses, so there is no single standard. This site's calculators use the unweighted 4.0 scale, which is the number most colleges compare." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the results on this page my official GPA?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. These are estimates for planning, using the standard 4.0 scale. Your official GPA is calculated by your school or university from your transcript, using its own scale, repeat rules and credit policies. If a number here disagrees with your transcript, the transcript wins." }
+        }
+      ]
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --faint: #64748b;
+        --line: #e2e8f0;
+        --accent: #4f46e5;
+        --accent-dark: #4338ca;
+        --tint: #eef2ff;
+        --tint-line: #c7d2fe;
+        --warn-bg: #fffbeb;
+        --warn-line: #fde68a;
+        --warn-ink: #92400e;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--accent-dark); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+      /* ---------- sticky nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255,255,255,.96);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav-inner {
+        max-width: 920px; margin: 0 auto; padding: 8px 16px;
+        display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center;
+      }
+      .topnav a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem;
+        padding: 8px 10px; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { background: var(--tint); color: var(--accent-dark); }
+
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- intro ---------- */
+      .intro { padding: 34px 0 6px; }
+      .intro h1 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+      .intro p { color: var(--muted); max-width: 62ch; margin: 0 0 14px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chips a {
+        background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font-size: .9rem; font-weight: 600; text-decoration: none; color: var(--ink);
+        min-height: 2.25rem; display: inline-flex; align-items: center;
+      }
+      .chips a:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+      /* ---------- tool cards ---------- */
+      .tool {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; margin-top: 22px; scroll-margin-top: 76px;
+      }
+      .tool-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+      .tool-icon {
+        flex: 0 0 auto; width: 42px; height: 42px; border-radius: 10px;
+        background: var(--tint); color: var(--accent-dark);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tool-icon svg { width: 24px; height: 24px; }
+      .tool h2 { font-size: 1.3rem; margin: 2px 0 2px; line-height: 1.25; }
+      .tool .sub { color: var(--muted); margin: 0; font-size: .95rem; }
+
+      .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+      .field label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+      .field input, .field select {
+        width: 100%; font: inherit; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: #fff;
+      }
+      .field input:disabled { background: var(--bg); color: var(--faint); }
+      .field .hint { font-size: .8rem; color: var(--faint); margin-top: 4px; }
+
+      /* dynamic rows (semester GPA + weighted grade) */
+      .rows { margin-top: 14px; }
+      .row-head, .row {
+        display: grid; gap: 8px; align-items: center;
+      }
+      .row-head {
+        font-size: .8rem; font-weight: 700; color: var(--muted);
+        text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px;
+      }
+      .row { margin-bottom: 8px; }
+      .gpa-row, .gpa-row-head { grid-template-columns: 1.6fr 1fr 1fr 40px; }
+      .w-row, .w-row-head { grid-template-columns: 1.6fr 1fr 1fr 40px; }
+      .row input, .row select {
+        width: 100%; font: inherit; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; background: #fff;
+        min-height: 2.25rem;
+      }
+      .row-remove {
+        border: 1px solid var(--line); background: #fff; color: var(--faint);
+        border-radius: 10px; font: inherit; font-size: 1.1rem; font-weight: 700;
+        cursor: pointer; padding: 0; width: 40px; min-height: 2.25rem;
+      }
+      .row-remove:hover { border-color: #fca5a5; color: #b91c1c; }
+      .add-btn {
+        border: 1px dashed var(--tint-line); background: var(--tint); color: var(--accent-dark);
+        border-radius: 10px; font: inherit; font-size: .9rem; font-weight: 700;
+        cursor: pointer; padding: 7px 14px; margin-top: 4px; min-height: 2.25rem;
+      }
+      .add-btn:hover { border-color: var(--accent); }
+
+      .result {
+        background: var(--tint); border: 1px solid var(--tint-line); border-radius: 12px;
+        padding: 16px 18px; margin-top: 18px;
+      }
+      .result .big { font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--accent-dark); }
+      .result .big-label { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-dark); margin-bottom: 2px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
+      .stat { background: rgba(255,255,255,.75); border: 1px solid var(--tint-line); border-radius: 10px; padding: 10px 12px; }
+      .stat .v { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+      .stat .k { font-size: .82rem; color: var(--muted); font-weight: 600; }
+      .cat-pill {
+        display: inline-block; font-weight: 700; font-size: .95rem; color: #fff; background: var(--accent);
+        border-radius: 999px; padding: 4px 14px; margin-top: 6px;
+      }
+      .formula { font-size: .88rem; color: var(--muted); margin: 14px 0 0; }
+      .formula strong { color: var(--ink); }
+      .notice {
+        margin: 12px 0 0; font-size: .85rem; color: var(--muted);
+        border-top: 1px dashed var(--line); padding-top: 10px;
+      }
+      .msg {
+        display: none; margin-top: 12px; background: var(--tint); border: 1px solid var(--tint-line);
+        color: var(--ink); border-radius: 10px; padding: 10px 12px; font-size: .95rem;
+      }
+      .msg.show { display: block; }
+      .msg strong { color: var(--accent-dark); }
+      .warn {
+        display: none; margin-top: 12px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; font-size: .9rem; font-weight: 600;
+      }
+      .warn.show { display: block; }
+
+      table.pct { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .95rem; }
+      table.pct th, table.pct td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--tint-line); }
+      table.pct th { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+      table.pct td.w { font-weight: 700; }
+
+      /* ---------- guides / faq / trust ---------- */
+      .section { margin-top: 40px; scroll-margin-top: 76px; }
+      .section > h2 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: -.01em; }
+      .section > .lede { color: var(--muted); margin: 0 0 16px; max-width: 64ch; }
+      .guide {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; margin-top: 16px;
+      }
+      .guide h3 { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.3; }
+      .guide p { color: #334155; margin: 0 0 10px; }
+      .guide p:last-child { margin-bottom: 0; }
+      .worked {
+        background: var(--tint); border: 1px solid var(--tint-line); border-radius: 10px;
+        padding: 12px 14px; margin: 12px 0; font-size: .95rem;
+      }
+      .worked strong { color: var(--accent-dark); }
+
+      details.faq {
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 10px;
+      }
+      details.faq summary { cursor: pointer; font-weight: 700; padding: 14px 16px; list-style: none; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; float: right; color: var(--accent-dark); font-weight: 800; }
+      details.faq[open ] summary::after { content: "–"; }
+      details.faq .a { padding: 0 16px 16px; color: #334155; }
+      details.faq .a p { margin: 0; }
+
+      .trust-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .trust {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+        scroll-margin-top: 76px;
+      }
+      .trust h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .trust p { margin: 0; color: #334155; font-size: .95rem; }
+
+      footer {
+        margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px;
+        color: var(--faint); font-size: .88rem; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+      }
+      @media (max-width: 520px) {
+        .tool { padding: 18px 16px; }
+        .guide { padding: 18px 16px; }
+        .fields { grid-template-columns: 1fr 1fr; }
+        .gpa-row, .gpa-row-head, .w-row, .w-row-head { grid-template-columns: 1.4fr 1fr 1fr 36px; }
+        .row-head span:nth-child(1) { font-size: .72rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Calculators">
+      <div class="topnav-inner">
+        <a href="#semgpa">Semester GPA</a>
+        <a href="#cumgpa">Cumulative GPA</a>
+        <a href="#final">Final Grade</a>
+        <a href="#weighted">Weighted Grade</a>
+        <a href="#test">Test Score</a>
+        <a href="#target">Target GPA</a>
+        <a href="#guides">Guides</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="intro">
+        <h1>GPA &amp; grade calculators for students</h1>
+        <p>Six free calculators that run entirely in your browser — no sign-up, nothing uploaded. Work out your semester and cumulative GPA, the grade you need on your final exam, weighted grades, test score percentages and the GPA you need next term to hit your target. Every formula is shown under its result so you can check the maths yourself.</p>
+        <div class="chips">
+          <a href="#semgpa">Semester GPA</a>
+          <a href="#cumgpa">Cumulative GPA</a>
+          <a href="#final">Final grade needed</a>
+          <a href="#weighted">Weighted grade</a>
+          <a href="#test">Test score %</a>
+          <a href="#target">Target GPA planner</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- ============ 1. Semester GPA ============ -->
+        <article class="tool" id="semgpa">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9.5 12 4 2 9.5l10 5.5 10-5.5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9.5V15"/></svg>
+            </div>
+            <div>
+              <h2>Semester GPA Calculator</h2>
+              <p class="sub">Add your courses, pick the grade and credit hours for each, and get your GPA for the term.</p>
+            </div>
+          </div>
+
+          <div class="rows" id="gpa-rows">
+            <div class="row-head gpa-row-head" aria-hidden="true"><span>Course</span><span>Grade</span><span>Credits</span><span></span></div>
+            <div class="row gpa-row">
+              <input type="text" class="gpa-name" value="Course 1" aria-label="Course name" />
+              <select class="gpa-grade" aria-label="Grade"><option value="4.0" selected>A</option><option value="4.0">A+</option><option value="3.7">A−</option><option value="3.3">B+</option><option value="3.0">B</option><option value="2.7">B−</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option></select>
+              <input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="3" aria-label="Credit hours" />
+              <button type="button" class="row-remove" aria-label="Remove course">×</button>
+            </div>
+            <div class="row gpa-row">
+              <input type="text" class="gpa-name" value="Course 2" aria-label="Course name" />
+              <select class="gpa-grade" aria-label="Grade"><option value="4.0">A+</option><option value="4.0">A</option><option value="3.7">A−</option><option value="3.3" selected>B+</option><option value="3.0">B</option><option value="2.7">B−</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option></select>
+              <input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="4" aria-label="Credit hours" />
+              <button type="button" class="row-remove" aria-label="Remove course">×</button>
+            </div>
+            <div class="row gpa-row">
+              <input type="text" class="gpa-name" value="Course 3" aria-label="Course name" />
+              <select class="gpa-grade" aria-label="Grade"><option value="4.0">A+</option><option value="4.0">A</option><option value="3.7" selected>A−</option><option value="3.3">B+</option><option value="3.0">B</option><option value="2.7">B−</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option></select>
+              <input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="3" aria-label="Credit hours" />
+              <button type="button" class="row-remove" aria-label="Remove course">×</button>
+            </div>
+            <div class="row gpa-row">
+              <input type="text" class="gpa-name" value="Course 4" aria-label="Course name" />
+              <select class="gpa-grade" aria-label="Grade"><option value="4.0">A+</option><option value="4.0">A</option><option value="3.7">A−</option><option value="3.3">B+</option><option value="3.0" selected>B</option><option value="2.7">B−</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option></select>
+              <input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="3" aria-label="Credit hours" />
+              <button type="button" class="row-remove" aria-label="Remove course">×</button>
+            </div>
+            <div class="row gpa-row">
+              <input type="text" class="gpa-name" value="Course 5" aria-label="Course name" />
+              <select class="gpa-grade" aria-label="Grade"><option value="4.0">A+</option><option value="4.0">A</option><option value="3.7">A−</option><option value="3.3">B+</option><option value="3.0">B</option><option value="2.7">B−</option><option value="2.3" selected>C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option></select>
+              <input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="2" aria-label="Credit hours" />
+              <button type="button" class="row-remove" aria-label="Remove course">×</button>
+            </div>
+          </div>
+          <button type="button" class="add-btn" id="gpa-add">+ Add a course</button>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Semester GPA</div>
+            <div class="big" id="gpa-out">3.33</div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="gpa-qp">49.9</div><div class="k">Quality points</div></div>
+              <div class="stat"><div class="v" id="gpa-cr">15</div><div class="k">Total credits</div></div>
+            </div>
+            <table class="pct" aria-label="Standard 4.0 grade scale">
+              <thead><tr><th>Grade</th><th>Points</th><th>Typical %</th></tr></thead>
+              <tbody>
+                <tr><td>A+ / A</td><td class="w">4.0</td><td>93–100</td></tr>
+                <tr><td>A−</td><td class="w">3.7</td><td>90–92</td></tr>
+                <tr><td>B+ / B / B−</td><td class="w">3.3 / 3.0 / 2.7</td><td>87–89 / 83–86 / 80–82</td></tr>
+                <tr><td>C+ / C / C−</td><td class="w">2.3 / 2.0 / 1.7</td><td>77–79 / 73–76 / 70–72</td></tr>
+                <tr><td>D+ / D / D−</td><td class="w">1.3 / 1.0 / 0.7</td><td>67–69 / 63–66 / 60–62</td></tr>
+                <tr><td>F</td><td class="w">0.0</td><td>Below 60</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> GPA = total quality points ÷ total credits, where each course's quality points = grade points × credit hours. <strong>Scale:</strong> standard 4.0 — A+ and A are both 4.0. Some schools use 4.3 for A+ or a different scale entirely; your registrar's scale is the one that counts. <strong>Sources:</strong> gpacalculator.net; calculator.net GPA calculator.</p>
+          <p class="notice">Estimates only, for planning — your official GPA is the one on your transcript. Grading scales vary by school.</p>
+        </article>
+
+        <!-- ============ 2. Cumulative GPA ============ -->
+        <article class="tool" id="cumgpa">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 8l10 6 10-6-10-6z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 8v6"/></svg>
+            </div>
+            <div>
+              <h2>Cumulative GPA Calculator</h2>
+              <p class="sub">Combine your GPA so far with a new term's GPA — weighted by credits, never a plain average of term GPAs.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="cum-cur-gpa">Current GPA</label>
+              <input id="cum-cur-gpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="3.20" />
+            </div>
+            <div class="field">
+              <label for="cum-cur-cr">Current credits earned</label>
+              <input id="cum-cur-cr" type="number" inputmode="decimal" min="0" step="0.5" value="30" />
+            </div>
+            <div class="field">
+              <label for="cum-new-gpa">New semester GPA</label>
+              <input id="cum-new-gpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="3.60" />
+            </div>
+            <div class="field">
+              <label for="cum-new-cr">New semester credits</label>
+              <input id="cum-new-cr" type="number" inputmode="decimal" min="0" step="0.5" value="15" />
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">New cumulative GPA</div>
+            <div class="big" id="cum-out">3.33</div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="cum-qp">150.0</div><div class="k">Total quality points</div></div>
+              <div class="stat"><div class="v" id="cum-cr">45</div><div class="k">Total credits</div></div>
+              <div class="stat"><div class="v" id="cum-newqp">54.0</div><div class="k">Quality points this term</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> cumulative GPA = (current GPA × current credits + new GPA × new credits) ÷ (current credits + new credits). A plain average of term GPAs is wrong whenever the terms have different credit totals. <strong>Sources:</strong> gpacalculator.net (worked example: 92.6 ÷ 27 = 3.43); calculator.net GPA calculator.</p>
+          <p class="notice">Estimates only, for planning — your official GPA is the one on your transcript. Grading scales vary by school.</p>
+        </article>
+
+        <!-- ============ 3. Final Grade ============ -->
+        <article class="tool" id="final">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.5" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h2>Final Grade Calculator</h2>
+              <p class="sub">What do you need on the final exam to finish with the grade you want?</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="fin-cur">Current grade (%)</label>
+              <input id="fin-cur" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="88" />
+              <div class="hint">Your grade before the final.</div>
+            </div>
+            <div class="field">
+              <label for="fin-goal">Goal grade (%)</label>
+              <input id="fin-goal" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="90" />
+            </div>
+            <div class="field">
+              <label for="fin-weight">Final exam weight (%)</label>
+              <input id="fin-weight" type="number" inputmode="decimal" min="1" max="100" step="1" value="25" />
+              <div class="hint">From your syllabus — usually 10–40%.</div>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Required score on the final</div>
+            <div class="big" id="fin-out">96.00%</div>
+            <div class="msg" id="fin-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="fin-cur-s">88%</div><div class="k">Current grade</div></div>
+              <div class="stat"><div class="v" id="fin-goal-s">90%</div><div class="k">Goal grade</div></div>
+              <div class="stat"><div class="v" id="fin-max">—</div><div class="k">Highest reachable with 100% on final</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> Required = (Goal − Current × (1 − Final Weight)) ÷ Final Weight. If the answer is over 100%, the goal cannot be reached even with a perfect final — the calculator shows the highest grade you can still reach. <strong>Sources:</strong> rogerhub.com final grade calculator; rapidtables.com grade calculator.</p>
+          <p class="notice">Estimates only, for planning — check your syllabus for the exact final weight and any grading rules (curves, dropped scores) that change the maths.</p>
+        </article>
+        <!-- ============ 4. Weighted Grade ============ -->
+        <article class="tool" id="weighted">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6a3.5 3.5 0 0 0 6 0L7 7z"/><path d="M17 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6z"/></svg>
+            </div>
+            <div>
+              <h2>Weighted Grade Calculator</h2>
+              <p class="sub">Combine your homework, quizzes, exams and projects by their syllabus weights into one grade.</p>
+            </div>
+          </div>
+
+          <div class="rows" id="w-rows">
+            <div class="row-head w-row-head" aria-hidden="true"><span>Category</span><span>Grade (%)</span><span>Weight (%)</span><span></span></div>
+            <div class="row w-row">
+              <input type="text" class="w-name" value="Homework" aria-label="Category name" />
+              <input type="number" class="w-grade" inputmode="decimal" min="0" max="100" step="0.1" value="88" aria-label="Grade percent" />
+              <input type="number" class="w-weight" inputmode="decimal" min="0" max="100" step="1" value="20" aria-label="Weight percent" />
+              <button type="button" class="row-remove" aria-label="Remove category">×</button>
+            </div>
+            <div class="row w-row">
+              <input type="text" class="w-name" value="Quizzes" aria-label="Category name" />
+              <input type="number" class="w-grade" inputmode="decimal" min="0" max="100" step="0.1" value="91" aria-label="Grade percent" />
+              <input type="number" class="w-weight" inputmode="decimal" min="0" max="100" step="1" value="25" aria-label="Weight percent" />
+              <button type="button" class="row-remove" aria-label="Remove category">×</button>
+            </div>
+            <div class="row w-row">
+              <input type="text" class="w-name" value="Midterm" aria-label="Category name" />
+              <input type="number" class="w-grade" inputmode="decimal" min="0" max="100" step="0.1" value="84" aria-label="Grade percent" />
+              <input type="number" class="w-weight" inputmode="decimal" min="0" max="100" step="1" value="25" aria-label="Weight percent" />
+              <button type="button" class="row-remove" aria-label="Remove category">×</button>
+            </div>
+            <div class="row w-row">
+              <input type="text" class="w-name" value="Projects" aria-label="Category name" />
+              <input type="number" class="w-grade" inputmode="decimal" min="0" max="100" step="0.1" value="95" aria-label="Grade percent" />
+              <input type="number" class="w-weight" inputmode="decimal" min="0" max="100" step="1" value="30" aria-label="Weight percent" />
+              <button type="button" class="row-remove" aria-label="Remove category">×</button>
+            </div>
+          </div>
+          <button type="button" class="add-btn" id="w-add">+ Add a category</button>
+
+          <div class="warn" id="w-warn" role="note">Your weights add up to <span id="w-warn-sum">100</span>%, not 100%. The result below is scaled to 100% — check your syllabus for a missing or mistyped weight.</div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Weighted grade</div>
+            <div class="big" id="w-out">89.85%</div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="w-sum">100%</div><div class="k">Weights total</div></div>
+              <div class="stat"><div class="v" id="w-count">4</div><div class="k">Categories</div></div>
+              <div class="stat"><div class="v" id="w-letter">B+</div><div class="k">Letter grade</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> weighted grade = Σ(weight × grade) ÷ Σ(weight). With weights that total 100%, that is simply the sum of each weight times its grade. <strong>Sources:</strong> rapidtables.com grade calculator (worked example: 30%×80 + 50%×90 + 20%×72 = 83.4); calculator.net grade calculator.</p>
+          <p class="notice">Estimates only, for planning — use the exact category weights from your syllabus; a wrong weight total means a wrong grade.</p>
+        </article>
+
+        <!-- ============ 5. Test Score Percentage ============ -->
+        <article class="tool" id="test">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <h2>Test Score Percentage Calculator</h2>
+              <p class="sub">Turn correct answers into a percentage and a letter grade on the standard scale.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="test-correct">Correct answers</label>
+              <input id="test-correct" type="number" inputmode="decimal" min="0" step="0.5" value="42" />
+            </div>
+            <div class="field">
+              <label for="test-total">Total questions</label>
+              <input id="test-total" type="number" inputmode="decimal" min="1" step="0.5" value="50" />
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">Your score</div>
+            <div class="big" id="test-out">84.00%</div>
+            <div><span class="cat-pill" id="test-letter">B</span></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="test-correct-s">42</div><div class="k">Correct</div></div>
+              <div class="stat"><div class="v" id="test-missed">8</div><div class="k">Missed</div></div>
+              <div class="stat"><div class="v" id="test-band">83–86%</div><div class="k">B band</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> percentage = (correct ÷ total) × 100. Letter grades use the standard bands: A+ 97–100, A 93–96, A− 90–92, B+ 87–89, B 83–86, B− 80–82, C+ 77–79, C 73–76, C− 70–72, D+ 67–69, D 63–66, D− 60–62, F below 60. <strong>Sources:</strong> rapidtables.com grade calculator; gpacalculator.net grade chart.</p>
+          <p class="notice">Estimates only, for planning — your teacher's grading bands are the ones that count; some use different cut-offs.</p>
+        </article>
+
+        <!-- ============ 6. Target GPA Planner ============ -->
+        <article class="tool" id="target">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div>
+              <h2>Target GPA Planner</h2>
+              <p class="sub">What GPA do you need next term to reach your target? The answer is rounded up, so the number shown always reaches the target.</p>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="tgt-cur-gpa">Current GPA</label>
+              <input id="tgt-cur-gpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="3.00" />
+            </div>
+            <div class="field">
+              <label for="tgt-cur-cr">Current credits earned</label>
+              <input id="tgt-cur-cr" type="number" inputmode="decimal" min="0" step="0.5" value="30" />
+            </div>
+            <div class="field">
+              <label for="tgt-target">Target GPA</label>
+              <input id="tgt-target" type="number" inputmode="decimal" min="0" max="4" step="0.01" value="3.30" />
+            </div>
+            <div class="field">
+              <label for="tgt-new-cr">Credits next term</label>
+              <input id="tgt-new-cr" type="number" inputmode="decimal" min="0" step="0.5" value="15" />
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <div class="big-label">GPA needed next term</div>
+            <div class="big" id="tgt-out">3.90</div>
+            <div class="msg" id="tgt-msg"></div>
+            <div class="stats">
+              <div class="stat"><div class="v" id="tgt-qp-need">148.5</div><div class="k">Quality points needed in total</div></div>
+              <div class="stat"><div class="v" id="tgt-qp-have">90.0</div><div class="k">Quality points you have</div></div>
+              <div class="stat"><div class="v" id="tgt-max">3.33</div><div class="k">Highest reachable GPA</div></div>
+            </div>
+          </div>
+
+          <p class="formula"><strong>Formula:</strong> required semester GPA = (Target GPA × (current credits + new credits) − current GPA × current credits) ÷ new credits, rounded UP to the hundredth — so the shown number always reaches the target. If it is over 4.0, the target cannot be reached in one term. <strong>Sources:</strong> calculator.net GPA planning calculator; gpacalculator.net planner example (3.50 target after 18 more credits → 3.61, rounded up).</p>
+          <p class="notice">Estimates only, for planning — one term may not be enough to move a GPA built over many credits; the planner shows the honest number either way.</p>
+        </article>
+        <!-- ============ Guides ============ -->
+        <section class="section" id="guides">
+          <h2>Guides</h2>
+          <p class="lede">Short, practical explainers with the maths worked through in full, using the same formulas as the calculators above.</p>
+
+          <article class="guide">
+            <h3>How GPA is calculated — with a worked example</h3>
+            <p>A GPA is not a plain average of your grades. It is a credit-weighted average: every course contributes grade points times its credit hours, and the total is divided by the total credits. A 4-credit course counts four times as much as a 1-credit course, so the same letter grade moves your GPA very differently depending on the course's weight.</p>
+            <div class="worked"><strong>Worked example.</strong> Four courses: an A (4.0) in a 4-credit course earns 4.0 × 4 = <strong>16 quality points</strong>; a B (3.0) in a 3-credit course earns 3.0 × 3 = <strong>9</strong>; an A− (3.7) in a 3-credit course earns 3.7 × 3 = <strong>11.1</strong>; a C (2.0) in a 2-credit course earns 2.0 × 2 = <strong>4</strong>. Total: 40.1 quality points over 12 credits → 40.1 ÷ 12 = <strong>3.34 GPA</strong>.</div>
+            <p>Two things catch people out. First, an F still counts its credits in the denominator while adding zero quality points — an F in a 3-credit course drags your GPA down far more than an F in a 1-credit course. Second, pass/fail and withdrawn courses usually do not enter the calculation at all, but the rules vary by school, so check your registrar's policy before assuming.</p>
+            <p>Finally, remember the scale itself varies. This site uses the standard 4.0 scale, where A+ and A are both 4.0. Some schools give 4.3 for an A+, and others use entirely different scales — your official GPA is always the one on your transcript.</p>
+          </article>
+
+          <article class="guide">
+            <h3>What you need on the final exam</h3>
+            <p>Your grade before the final only counts for the part of the course that is not the final. If the final is worth 30%, your current grade is worth the other 70% — so the final has to do all the work of closing the gap to your goal in that 30% slice. That is why a small gap can still demand a very high final score.</p>
+            <div class="worked"><strong>Worked example.</strong> Your current grade is 84%, you want an 88%, and the final is worth 30%. Required = (88 − 84 × 0.70) ÷ 0.30 = (88 − 58.8) ÷ 0.30 = 29.2 ÷ 0.30 = <strong>97.33%</strong> on the final. The same goal with a final worth only 20% would need (88 − 84 × 0.80) ÷ 0.20 = 104% — impossible, so you would need to lower the goal or earn extra credit first.</div>
+            <p>If the calculator says you need more than 100%, the goal cannot be reached even with a perfect final — it shows the highest grade you can still finish with instead. That number is worth knowing: it tells you whether a slightly lower goal is still in reach. And if the required score is zero or below, you have already secured your goal — even a zero on the final cannot pull you under it.</p>
+            <p>Before you trust the number, confirm the final's weight in your syllabus, and ask whether anything else changes the maths — dropped lowest scores, a curve, or extra credit all shift the result.</p>
+          </article>
+
+          <article class="guide">
+            <h3>Weighted grades — and how to actually raise your GPA</h3>
+            <p>Most courses are graded in weighted categories: homework might be 15%, quizzes 20%, the midterm 30% and a final project 35%. Your grade is the sum of each category's grade times its weight, so a strong result in a heavy category matters far more than the same result in a light one. When you are short on time, study for the heaviest category first.</p>
+            <div class="worked"><strong>Worked example.</strong> Homework 92% × 15% = 13.8; quizzes 85% × 20% = 17.0; midterm 78% × 30% = 23.4; final project 90% × 35% = 31.5. Total: 13.8 + 17.0 + 23.4 + 31.5 = <strong>85.7%</strong>. Notice the midterm — the weakest score — is also the second-heaviest weight, which is why it pulls the total down so much.</div>
+            <p>Raising a cumulative GPA works the same way, over a longer horizon. Use the target GPA planner before setting a goal, and be honest about what one term can do.</p>
+            <div class="worked"><strong>Worked example.</strong> Current GPA 2.80 over 45 credits, target 3.00 after 15 more credits. Required = (3.00 × 60 − 2.80 × 45) ÷ 15 = (180 − 126) ÷ 15 = 54 ÷ 15 = <strong>3.60</strong> next term. The same target after 90 banked credits would need a 4.20 — impossible in one term — because each new credit is a smaller share of the total.</div>
+            <p>That is the honest rule of GPA repair: the more credits you have banked, the slower the number moves, and the more terms a big jump takes. Retaking a failed course can help at some schools and not at others — some replace the grade, some average both attempts — so check your registrar's repeat policy before counting on it.</p>
+          </article>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section" id="faq">
+          <h2>Frequently asked questions</h2>
+          <p class="lede">Straight answers about what these numbers mean — and what they don't.</p>
+
+          <details class="faq">
+            <summary>How is GPA calculated?</summary>
+            <div class="a"><p>Multiply the grade points for each course by its credit hours, add up all the quality points, and divide by your total credits. For example, an A (4.0) in a 3-credit course earns 12 quality points; a B (3.0) in a 4-credit course earns 12. Add every course's quality points, divide by total credits, and you have your semester GPA.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What is the difference between semester GPA and cumulative GPA?</summary>
+            <div class="a"><p>Your semester GPA covers one term only. Your cumulative GPA covers every graded credit you have earned, weighted by credits — it is never a plain average of your term GPAs. A 3-credit course counts three times as much as a 1-credit course, in both cases.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What grade do I need on my final exam?</summary>
+            <div class="a"><p>Use the final grade calculator: enter your current grade, the grade you want, and the final's weight. It uses Required = (Goal − Current × (1 − Final Weight)) ÷ Final Weight. If the answer is over 100%, the goal cannot be reached even with a perfect final — the calculator shows the highest grade you can still reach.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What if my category weights don't add up to 100%?</summary>
+            <div class="a"><p>The weighted grade calculator warns you and still shows a result by scaling your weights to 100%. But check your syllabus first — a missing or mistyped weight is the usual cause, and a wrong weight total means a wrong grade.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Is an A+ worth 4.0 or 4.3?</summary>
+            <div class="a"><p>It depends on the school. This site uses the standard 4.0 scale, where A+ and A are both 4.0. Some schools use 4.3 for an A+, and others use different scales entirely. Your registrar's scale is the one that counts — your official GPA is the one on your transcript.</p></div>
+          </details>
+          <details class="faq">
+            <summary>What is a weighted GPA, and do Honors or AP classes change it?</summary>
+            <div class="a"><p>A weighted GPA adds a bonus for harder classes — often +0.5 for Honors and +1.0 for AP or IB — so an A in AP could count as 5.0 instead of 4.0. Schools set their own bonuses, so there is no single standard. This site's calculators use the unweighted 4.0 scale, which is the number most colleges compare.</p></div>
+          </details>
+          <details class="faq">
+            <summary>Are the results on this page my official GPA?</summary>
+            <div class="a"><p>No. These are estimates for planning, using the standard 4.0 scale. Your official GPA is calculated by your school or university from your transcript, using its own scale, repeat rules and credit policies. If a number here disagrees with your transcript, the transcript wins.</p></div>
+          </details>
+        </section>
+
+        <!-- ============ Trust ============ -->
+        <section class="section" id="trust">
+          <h2>About this site</h2>
+          <div class="trust-grid">
+            <div class="trust" id="about">
+              <h3>About</h3>
+              <p>GPA &amp; Grade Calculators is a small, free set of browser-based tools for students: semester GPA, cumulative GPA, the grade needed on a final exam, weighted grades, test score percentages and a target GPA planner. Every result shows the formula and sources behind it, so you can verify the maths rather than take it on trust. The numbers are estimates for planning — your official GPA is the one on your transcript.</p>
+            </div>
+            <div class="trust" id="privacy">
+              <h3>Privacy</h3>
+              <p>Nothing is uploaded or stored. Every calculation runs entirely in your browser on this page — your grades, credits and results never leave your device, are never saved, and there are no accounts, cookies or tracking scripts involved.</p>
+            </div>
+            <div class="trust" id="terms">
+              <h3>Terms</h3>
+              <p>These calculators are provided free for general information. Results are estimates based on the standard 4.0 scale and published formulas, and may not match your school's official calculation, which uses its own scale, repeat rules and credit policies. They are not academic advice. Use the tools at your own discretion and confirm important decisions with your school or registrar.</p>
+            </div>
+            <div class="trust" id="disclosure">
+              <h3>Affiliate Disclosure</h3>
+              <p>This site contains no affiliate links yet and earns no money from recommendations. If that ever changes, the affected links will be clearly marked and this disclosure updated before they go live.</p>
+            </div>
+            <div class="trust" id="contact">
+              <h3>Contact</h3>
+              <p>Questions, corrections or formula suggestions are welcome at <a href="mailto:janmeshverma6@gmail.com">janmeshverma6@gmail.com</a>. If you spot a calculation you think is wrong, include the inputs you used so it can be reproduced and checked.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>GPA &amp; Grade Calculators — free, no sign-up, runs 100% in your browser.</span>
+        <span>Revenue $0.00 — traffic no data — monetization not active.</span>
+      </footer>
+    </div>
+    <script>
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
+      function fmt1(x) { return r2(x).toFixed(1); }
+      function fmt2(x) { return r2(x).toFixed(2); }
+      function ceil2(x) { return Math.ceil((x - 1e-9) * 100) / 100; }
+      function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : NaN; }
+      function numOr0(el) { var v = num(el); return isFinite(v) ? v : 0; }
+      function fmtTrim(x) { var v = r2(x); return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1); }
+
+      /* Standard percentage bands (gpacalculator.net grade chart) */
+      function letterGrade(pct) {
+        if (pct >= 97) return { letter: "A+", band: "97–100%" };
+        if (pct >= 93) return { letter: "A", band: "93–96%" };
+        if (pct >= 90) return { letter: "A−", band: "90–92%" };
+        if (pct >= 87) return { letter: "B+", band: "87–89%" };
+        if (pct >= 83) return { letter: "B", band: "83–86%" };
+        if (pct >= 80) return { letter: "B−", band: "80–82%" };
+        if (pct >= 77) return { letter: "C+", band: "77–79%" };
+        if (pct >= 73) return { letter: "C", band: "73–76%" };
+        if (pct >= 70) return { letter: "C−", band: "70–72%" };
+        if (pct >= 67) return { letter: "D+", band: "67–69%" };
+        if (pct >= 63) return { letter: "D", band: "63–66%" };
+        if (pct >= 60) return { letter: "D−", band: "60–62%" };
+        return { letter: "F", band: "Below 60%" };
+      }
+
+      var GRADE_OPTS = '<option value="4.0">A+</option><option value="4.0" selected>A</option><option value="3.7">A−</option><option value="3.3">B+</option><option value="3.0">B</option><option value="2.7">B−</option><option value="2.3">C+</option><option value="2.0">C</option><option value="1.7">C−</option><option value="1.3">D+</option><option value="1.0">D</option><option value="0.7">D−</option><option value="0.0">F</option>';
+
+      /* ---------- 1. Semester GPA ---------- */
+      function calcGpa() {
+        var rows = $("gpa-rows").querySelectorAll(".gpa-row");
+        var qp = 0, cr = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var pts = parseFloat(rows[i].querySelector(".gpa-grade").value);
+          var credits = parseFloat(rows[i].querySelector(".gpa-credits").value);
+          if (!isFinite(pts) || !isFinite(credits) || credits <= 0) continue;
+          qp += pts * credits;
+          cr += credits;
+        }
+        if (cr <= 0) { $("gpa-out").textContent = "—"; $("gpa-qp").textContent = "—"; $("gpa-cr").textContent = "—"; return; }
+        $("gpa-out").textContent = fmt2(qp / cr);
+        $("gpa-qp").textContent = fmt1(qp);
+        $("gpa-cr").textContent = fmtTrim(cr);
+      }
+
+      /* ---------- 2. Cumulative GPA ---------- */
+      function calcCum() {
+        var curGpa = num($("cum-cur-gpa")), curCr = num($("cum-cur-cr"));
+        var newGpa = num($("cum-new-gpa")), newCr = num($("cum-new-cr"));
+        if (!(curGpa >= 0 && curCr >= 0 && newGpa >= 0 && newCr >= 0) || (curCr + newCr) <= 0) {
+          $("cum-out").textContent = "—"; $("cum-qp").textContent = "—"; $("cum-cr").textContent = "—"; $("cum-newqp").textContent = "—"; return;
+        }
+        var curQp = curGpa * curCr, newQp = newGpa * newCr;
+        $("cum-out").textContent = fmt2((curQp + newQp) / (curCr + newCr));
+        $("cum-qp").textContent = fmt1(curQp + newQp);
+        $("cum-cr").textContent = fmtTrim(curCr + newCr);
+        $("cum-newqp").textContent = fmt1(newQp);
+      }
+
+      /* ---------- 3. Final Grade ---------- */
+      function calcFinal() {
+        var cur = num($("fin-cur")), goal = num($("fin-goal")), wPct = num($("fin-weight"));
+        var msg = $("fin-msg");
+        if (!(cur >= 0 && goal >= 0 && wPct > 0 && wPct <= 100)) {
+          $("fin-out").textContent = "—"; $("fin-max").textContent = "—"; msg.className = "msg"; msg.textContent = ""; return;
+        }
+        var w = wPct / 100;
+        var required = (goal - cur * (1 - w)) / w;
+        var maxReach = cur * (1 - w) + 100 * w;
+        $("fin-cur-s").textContent = fmtTrim(cur) + "%";
+        $("fin-goal-s").textContent = fmtTrim(goal) + "%";
+        $("fin-max").textContent = fmt2(maxReach) + "%";
+        if (required > 100) {
+          $("fin-out").textContent = "Not reachable";
+          msg.innerHTML = "<strong>That goal can't be reached</strong> — even a perfect 100% on the final only gets you to " + fmt2(maxReach) + "%. Consider a lower goal, or ask about extra credit.";
+          msg.className = "msg show";
+        } else if (required <= 0) {
+          $("fin-out").textContent = "0.00%";
+          msg.innerHTML = "<strong>You've already reached your goal</strong> — even a 0 on the final keeps you at or above " + fmtTrim(goal) + "%.";
+          msg.className = "msg show";
+        } else {
+          $("fin-out").textContent = fmt2(required) + "%";
+          msg.className = "msg"; msg.textContent = "";
+        }
+      }
+
+      /* ---------- 4. Weighted Grade ---------- */
+      function calcWeighted() {
+        var rows = $("w-rows").querySelectorAll(".w-row");
+        var sumW = 0, sumWG = 0, count = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var g = parseFloat(rows[i].querySelector(".w-grade").value);
+          var w = parseFloat(rows[i].querySelector(".w-weight").value);
+          if (!isFinite(g) || !isFinite(w) || w < 0) continue;
+          sumW += w; sumWG += w * g; count++;
+        }
+        var warn = $("w-warn");
+        if (sumW <= 0) {
+          $("w-out").textContent = "—"; $("w-sum").textContent = "—"; $("w-count").textContent = String(count);
+          $("w-letter").textContent = "—"; warn.className = "warn"; return;
+        }
+        var result = sumWG / sumW;
+        $("w-out").textContent = fmt2(result) + "%";
+        $("w-sum").textContent = fmtTrim(sumW) + "%";
+        $("w-count").textContent = String(count);
+        $("w-letter").textContent = letterGrade(result).letter;
+        if (Math.abs(sumW - 100) > 0.01) {
+          $("w-warn-sum").textContent = fmtTrim(sumW);
+          warn.className = "warn show";
+        } else {
+          warn.className = "warn";
+        }
+      }
+
+      /* ---------- 5. Test Score Percentage ---------- */
+      function calcTest() {
+        var correct = num($("test-correct")), total = num($("test-total"));
+        if (!(correct >= 0 && total > 0)) {
+          $("test-out").textContent = "—"; $("test-letter").textContent = "—";
+          $("test-correct-s").textContent = "—"; $("test-missed").textContent = "—"; $("test-band").textContent = "—"; return;
+        }
+        var pct = correct / total * 100;
+        var lg = letterGrade(pct);
+        $("test-out").textContent = fmt2(pct) + "%";
+        $("test-letter").textContent = lg.letter;
+        $("test-correct-s").textContent = fmtTrim(correct);
+        $("test-missed").textContent = fmtTrim(total - correct);
+        $("test-band").textContent = lg.band;
+      }
+
+      /* ---------- 6. Target GPA Planner ---------- */
+      function calcTarget() {
+        var curGpa = num($("tgt-cur-gpa")), curCr = num($("tgt-cur-cr"));
+        var target = num($("tgt-target")), newCr = num($("tgt-new-cr"));
+        var msg = $("tgt-msg");
+        if (!(curGpa >= 0 && curCr >= 0 && target >= 0 && newCr > 0)) {
+          $("tgt-out").textContent = "—"; $("tgt-qp-need").textContent = "—"; $("tgt-qp-have").textContent = "—";
+          $("tgt-max").textContent = "—"; msg.className = "msg"; msg.textContent = ""; return;
+        }
+        var curQp = curGpa * curCr;
+        var totalCr = curCr + newCr;
+        var needQp = target * totalCr;
+        var required = (needQp - curQp) / newCr;
+        var maxReach = (curQp + 4.0 * newCr) / totalCr;
+        $("tgt-qp-need").textContent = fmt1(needQp);
+        $("tgt-qp-have").textContent = fmt1(curQp);
+        $("tgt-max").textContent = fmt2(maxReach);
+        if (required > 4.0) {
+          $("tgt-out").textContent = "Not reachable";
+          msg.innerHTML = "<strong>That target can't be reached in one term</strong> — you'd need a " + fmt2(required) + " GPA next term, above the 4.0 maximum. The highest you can reach is " + fmt2(maxReach) + ". Try a lower target, or more credits over more terms.";
+          msg.className = "msg show";
+        } else if (required <= 0) {
+          $("tgt-out").textContent = "0.00";
+          msg.innerHTML = "<strong>You're already at or above your target</strong> — no minimum GPA is needed next term to stay there.";
+          msg.className = "msg show";
+        } else {
+          $("tgt-out").textContent = fmt2(ceil2(required));
+          msg.className = "msg"; msg.textContent = "";
+        }
+      }
+
+      function recalcAll() { calcGpa(); calcCum(); calcFinal(); calcWeighted(); calcTest(); calcTarget(); }
+
+      /* add / remove rows (event delegation, so new rows recalculate too) */
+      document.addEventListener("input", recalcAll);
+      document.addEventListener("change", recalcAll);
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t && t.id === "gpa-add") {
+          var n = $("gpa-rows").querySelectorAll(".gpa-row").length + 1;
+          var div = document.createElement("div");
+          div.className = "row gpa-row";
+          div.innerHTML = '<input type="text" class="gpa-name" value="Course ' + n + '" aria-label="Course name" />' +
+            '<select class="gpa-grade" aria-label="Grade">' + GRADE_OPTS + '</select>' +
+            '<input type="number" class="gpa-credits" inputmode="decimal" min="0" max="12" step="0.5" value="3" aria-label="Credit hours" />' +
+            '<button type="button" class="row-remove" aria-label="Remove course">×</button>';
+          $("gpa-rows").appendChild(div);
+          recalcAll();
+        } else if (t && t.id === "w-add") {
+          var div2 = document.createElement("div");
+          div2.className = "row w-row";
+          div2.innerHTML = '<input type="text" class="w-name" value="Category" aria-label="Category name" />' +
+            '<input type="number" class="w-grade" inputmode="decimal" min="0" max="100" step="0.1" value="90" aria-label="Grade percent" />' +
+            '<input type="number" class="w-weight" inputmode="decimal" min="0" max="100" step="1" value="10" aria-label="Weight percent" />' +
+            '<button type="button" class="row-remove" aria-label="Remove category">×</button>';
+          $("w-rows").appendChild(div2);
+          recalcAll();
+        } else if (t && t.classList && t.classList.contains("row-remove")) {
+          var row = t.closest(".row");
+          if (row && row.parentNode) { row.parentNode.removeChild(row); recalcAll(); }
+        }
+      });
+
+      recalcAll();
+    </script>
+  </body>
+</html>
