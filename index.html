@@ -217,6 +217,8 @@
       }
       .result .big { font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--accent-dark); }
       .result .big-label { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-dark); margin-bottom: 2px; }
+      .next { margin: 14px 0 0; font-size: .92rem; color: var(--muted); }
+      .next a { font-weight: 700; }
       .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
       .stat { background: rgba(255,255,255,.75); border: 1px solid var(--tint-line); border-radius: 10px; padding: 10px 12px; }
       .stat .v { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
@@ -391,6 +393,7 @@
                 <tr><td>F</td><td class="w">0.0</td><td>Below 60</td></tr>
               </tbody>
             </table>
+            <p class="next">Next step: fold this term into your <a href="#cumgpa">Cumulative GPA</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> GPA = total quality points ÷ total credits, where each course's quality points = grade points × credit hours. <strong>Scale:</strong> standard 4.0 — A+ and A are both 4.0. Some schools use 4.3 for A+ or a different scale entirely; your registrar's scale is the one that counts. <strong>Sources:</strong> gpacalculator.net; calculator.net GPA calculator.</p>
@@ -436,6 +439,7 @@
               <div class="stat"><div class="v" id="cum-cr">45</div><div class="k">Total credits</div></div>
               <div class="stat"><div class="v" id="cum-newqp">54.0</div><div class="k">Quality points this term</div></div>
             </div>
+            <p class="next">Next step: plan the GPA you need next term in the <a href="#target">Target GPA Planner</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> cumulative GPA = (current GPA × current credits + new GPA × new credits) ÷ (current credits + new credits). A plain average of term GPAs is wrong whenever the terms have different credit totals. <strong>Sources:</strong> gpacalculator.net (worked example: 92.6 ÷ 27 = 3.43); calculator.net GPA calculator.</p>
@@ -480,6 +484,7 @@
               <div class="stat"><div class="v" id="fin-goal-s">90%</div><div class="k">Goal grade</div></div>
               <div class="stat"><div class="v" id="fin-max">—</div><div class="k">Highest reachable with 100% on final</div></div>
             </div>
+            <p class="next">Next step: see how that final fits your whole course in the <a href="#weighted">Weighted Grade Calculator</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> Required = (Goal − Current × (1 − Final Weight)) ÷ Final Weight. If the answer is over 100%, the goal cannot be reached even with a perfect final — the calculator shows the highest grade you can still reach. <strong>Sources:</strong> rogerhub.com final grade calculator; rapidtables.com grade calculator.</p>
@@ -536,6 +541,7 @@
               <div class="stat"><div class="v" id="w-count">4</div><div class="k">Categories</div></div>
               <div class="stat"><div class="v" id="w-letter">B+</div><div class="k">Letter grade</div></div>
             </div>
+            <p class="next">Next step: work out what you need on the final to reach your goal with the <a href="#final">Final Grade Calculator</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> weighted grade = Σ(weight × grade) ÷ Σ(weight). With weights that total 100%, that is simply the sum of each weight times its grade. <strong>Sources:</strong> rapidtables.com grade calculator (worked example: 30%×80 + 50%×90 + 20%×72 = 83.4); calculator.net grade calculator.</p>
@@ -574,6 +580,7 @@
               <div class="stat"><div class="v" id="test-missed">8</div><div class="k">Missed</div></div>
               <div class="stat"><div class="v" id="test-band">83–86%</div><div class="k">B band</div></div>
             </div>
+            <p class="next">Next step: feed this percentage in as your current grade in the <a href="#final">Final Grade Calculator</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> percentage = (correct ÷ total) × 100. Letter grades use the standard bands: A+ 97–100, A 93–96, A− 90–92, B+ 87–89, B 83–86, B− 80–82, C+ 77–79, C 73–76, C− 70–72, D+ 67–69, D 63–66, D− 60–62, F below 60. <strong>Sources:</strong> rapidtables.com grade calculator; gpacalculator.net grade chart. See the <a href="#guide-testscore">test score guide</a> for worked examples.</p>
@@ -620,6 +627,7 @@
               <div class="stat"><div class="v" id="tgt-qp-have">90.0</div><div class="k">Quality points you have</div></div>
               <div class="stat"><div class="v" id="tgt-max">3.33</div><div class="k">Highest reachable GPA</div></div>
             </div>
+            <p class="next">Next step: check what that term does to your overall GPA in the <a href="#cumgpa">Cumulative GPA Calculator</a> →</p>
           </div>
 
           <p class="formula"><strong>Formula:</strong> required semester GPA = (Target GPA × (current credits + new credits) − current GPA × current credits) ÷ new credits, rounded UP to the hundredth — so the shown number always reaches the target. If it is over 4.0, the target cannot be reached in one term. <strong>Sources:</strong> calculator.net GPA planning calculator; gpacalculator.net planner example (3.50 target after 18 more credits → 3.61, rounded up).</p>
@@ -966,6 +974,6 @@
       recalcAll();
     </script>
   
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a></p></section>
 </body>
 </html>
