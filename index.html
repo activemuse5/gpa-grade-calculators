@@ -92,6 +92,11 @@
           "@type": "Question",
           "name": "How do I plan my next semester to reach a target GPA?",
           "acceptedAnswer": { "@type": "Answer", "text": "Work backwards from quality points. Multiply your target GPA by your total credits after next term to get the quality points you need, subtract the quality points you already have, and divide what is left by next term's credits. For example, a 3.00 GPA over 30 credits (90.0 quality points) reaching for 3.30 after 15 more credits needs 3.30 × 45 = 148.5 quality points in total, so (148.5 − 90.0) ÷ 15 = 3.90 next term. The target GPA planner does this for you and rounds the answer up, so the number shown always reaches the target. If the answer is over 4.0, the target cannot be reached in one term — lower the target or spread it over more terms. These are planning estimates; your registrar's official GPA is the one that counts." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate my GPA with credits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Multiply each course's grade points by its credit hours to get its quality points, add them all up, and divide by your total credits. For example, the Semester GPA calculator's defaults — an A (4.0) in a 3-credit course, a B+ (3.3) in a 4-credit course, an A− (3.7) in a 3-credit course, a B (3.0) in a 3-credit course and a C+ (2.3) in a 2-credit course — earn 49.9 quality points over 15 credits, which is a 3.33 GPA. A plain average of the five grades is 3.26, which is wrong when credits differ. Read the GPA with credits guide." }
         }
       ]
     }
@@ -396,7 +401,7 @@
             <p class="next">Next step: fold this term into your <a href="#cumgpa">Cumulative GPA</a> →</p>
           </div>
 
-          <p class="formula"><strong>Formula:</strong> GPA = total quality points ÷ total credits, where each course's quality points = grade points × credit hours. <strong>Scale:</strong> standard 4.0 — A+ and A are both 4.0. Some schools use 4.3 for A+ or a different scale entirely; your registrar's scale is the one that counts. <strong>Sources:</strong> gpacalculator.net; calculator.net GPA calculator.</p>
+          <p class="formula"><strong>Formula:</strong> GPA = total quality points ÷ total credits, where each course's quality points = grade points × credit hours. <strong>Scale:</strong> standard 4.0 — A+ and A are both 4.0. Some schools use 4.3 for A+ or a different scale entirely; your registrar's scale is the one that counts. <strong>Sources:</strong> gpacalculator.net; calculator.net GPA calculator. <a href="#guide-gpa-credits">How to calculate your GPA with credits →</a></p>
           <p class="notice">Estimates only, for planning — your official GPA is the one on your transcript. Grading scales vary by school.</p>
         </article>
 
@@ -693,6 +698,17 @@
             <p>Try your own numbers in the <a href="#target">target GPA planner</a> — enter your current GPA and credits, your target, and next term's credits, and it shows the GPA you need next term.</p>
             <p>These are estimates for planning. Grading scales vary by school, some schools have special repeat or grade-replacement rules, and pass/fail courses usually do not count at all — your registrar's official GPA, on your transcript, is the one that wins.</p>
           </article>
+
+          <article class="guide" id="guide-gpa-credits">
+            <h3>How to calculate your GPA with credits</h3>
+            <p>Your GPA is a credit-weighted average, not a plain average of your grades. Every course contributes its grade points times its credit hours — called quality points — and the total is divided by the total credits. A course worth 4 credits counts four times as much as a 1-credit course, so the same letter grade moves your GPA very differently depending on the course's weight.</p>
+            <div class="worked"><strong>Worked example — the Semester GPA calculator's defaults.</strong> A (4.0) in a 3-credit course earns 4.0 × 3 = <strong>12.0 quality points</strong>; a B+ (3.3) in a 4-credit course earns 3.3 × 4 = <strong>13.2</strong>; an A− (3.7) in a 3-credit course earns 3.7 × 3 = <strong>11.1</strong>; a B (3.0) in a 3-credit course earns 3.0 × 3 = <strong>9.0</strong>; a C+ (2.3) in a 2-credit course earns 2.3 × 2 = <strong>4.6</strong>. Total: 49.9 quality points over 15 credits → 49.9 ÷ 15 = <strong>3.33 GPA</strong>.</div>
+            <p>That is why a plain average of your grades is wrong whenever your credits differ. The plain average of those five grade points is (4.0 + 3.3 + 3.7 + 3.0 + 2.3) ÷ 5 = 16.3 ÷ 5 = <strong>3.26</strong> — it pretends the 2-credit C+ counts as much as the 4-credit B+, when in fact the B+ counts twice as much. The weighted answer, 3.33, is the one your transcript uses.</p>
+            <div class="worked"><strong>Worked example — one A, one C, very different credits.</strong> An A (4.0) in a 1-credit course earns 4.0 × 1 = <strong>4.0 quality points</strong>; a C (2.0) in a 4-credit course earns 2.0 × 4 = <strong>8.0</strong>. Total: 12.0 quality points over 5 credits → 12.0 ÷ 5 = <strong>2.40 GPA</strong>. The plain average of the two grades is (4.0 + 2.0) ÷ 2 = <strong>3.00</strong> — a full 0.60 too high, because it ignores that the C carries four times the weight of the A.</div>
+            <p>There is one case where the two methods agree: when every course carries the same credits, the plain average and the weighted GPA are identical. An A, a B and a C, all worth 3 credits, give (4.0 × 3 + 3.0 × 3 + 2.0 × 3) ÷ 9 = 27.0 ÷ 9 = <strong>3.00</strong> — the same as (4.0 + 3.0 + 2.0) ÷ 3.</p>
+            <p>To calculate your own GPA, list every course with its grade points (from the standard 4.0 scale on this page: A = 4.0, B+ = 3.3, B = 3.0, C+ = 2.3 and so on) and its credit hours, multiply each pair, add up the quality points, add up the credits, and divide. Try it in the <a href="#semgpa">Semester GPA calculator</a> — add or remove courses and watch the GPA move.</p>
+            <p>These are estimates for planning. Your school may use a different scale — some give 4.3 for an A+ — and pass/fail courses usually do not count at all. Your registrar's official GPA, on your transcript, is the one that wins.</p>
+          </article>
         </section>
 
         <!-- ============ FAQ ============ -->
@@ -739,6 +755,10 @@
           <details class="faq">
             <summary>How do I plan my next semester to reach a target GPA?</summary>
             <div class="a"><p>Work backwards from quality points. Multiply your target GPA by your total credits after next term to get the quality points you need, subtract the quality points you already have, and divide what is left by next term's credits. For example, a 3.00 GPA over 30 credits (90.0 quality points) reaching for 3.30 after 15 more credits needs 3.30 × 45 = 148.5 quality points in total, so (148.5 − 90.0) ÷ 15 = 3.90 next term. The target GPA planner does this for you and rounds the answer up, so the number shown always reaches the target. If the answer is over 4.0, the target cannot be reached in one term — lower the target or spread it over more terms. These are planning estimates; your registrar's official GPA is the one that counts.</p></div>
+          </details>
+          <details class="faq">
+            <summary>How do I calculate my GPA with credits?</summary>
+            <div class="a"><p>Multiply each course's grade points by its credit hours to get its quality points, add them all up, and divide by your total credits. For example, the Semester GPA calculator's defaults — an A (4.0) in a 3-credit course, a B+ (3.3) in a 4-credit course, an A− (3.7) in a 3-credit course, a B (3.0) in a 3-credit course and a C+ (2.3) in a 2-credit course — earn 49.9 quality points over 15 credits, which is a 3.33 GPA. A plain average of the five grades is 3.26, which is wrong when credits differ. <a href="#guide-gpa-credits">Read the GPA with credits guide</a>.</p></div>
           </details>
         </section>
 
@@ -974,6 +994,6 @@
       recalcAll();
     </script>
   
-<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a></p></section>
+<section style="max-width:900px;margin:24px auto;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-family:inherit"><h2 style="margin:0 0 8px;font-size:1.05rem">More free calculators</h2><p style="margin:0;line-height:1.9"><a href="https://activemuse5.github.io/">Activemuse5 Tools</a> · <a href="https://activemuse5.github.io/freelance-money-toolkit/">Freelance Money Toolkit</a> · <a href="https://activemuse5.github.io/home-diy-calculators/">Home DIY Calculators</a> · <a href="https://activemuse5.github.io/pet-care-calculators/">Pet Care Calculators</a> · <a href="https://activemuse5.github.io/freight-ltl-calculators/">Freight / LTL Calculators</a> · <a href="https://activemuse5.github.io/fitness-calculators/">Fitness Calculators</a> · <a href="https://activemuse5.github.io/date-time-calculators/">Date & Time Calculators</a> · <a href="https://activemuse5.github.io/tip-bill-calculators/">Tip & Bill Calculators</a> · <a href="https://activemuse5.github.io/roofing-calculators/">Roofing Calculators</a> · <a href="https://activemuse5.github.io/paycheck-calculators/">Paycheck Calculators</a> · <a href="https://activemuse5.github.io/electricity-energy-calculators/">Electricity &amp; Energy Calculators</a> · <a href="https://activemuse5.github.io/sales-tax-calculators/">Sales Tax Calculators</a> · <a href="https://activemuse5.github.io/pallet-calculators/">Pallet Calculators</a></p></section>
 </body>
 </html>
